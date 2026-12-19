@@ -6,8 +6,8 @@ const DIAS = 30;
 const LARGURA = 640;
 
 const SERIES = [
-  { id: "acessos", rotulo: "Acessos totais", cor: "#1d4ed8", fundo: "#dbeafe" },
-  { id: "unicos", rotulo: "Visitantes únicos", cor: "#0f766e", fundo: "#ccfbf1" },
+  { id: "acessos", rotulo: "Acessos totais", cor: "var(--serie-1)", fundo: "var(--serie-1-fundo)" },
+  { id: "unicos", rotulo: "Visitantes únicos", cor: "var(--serie-3)", fundo: "var(--serie-3-fundo)" },
 ];
 
 const numero = new Intl.NumberFormat("pt-BR");
@@ -133,9 +133,15 @@ function GraficoBarras({ dados }) {
               x2={x(marca)}
               y1={margem.topo - 4}
               y2={altura - margem.base}
-              stroke="#e2e8f0"
+              style={{ stroke: "var(--grafico-grade)" }}
             />
-            <text x={x(marca)} y={altura - margem.base + 18} textAnchor="middle" fontSize={11} fill="#475569">
+            <text
+              x={x(marca)}
+              y={altura - margem.base + 18}
+              textAnchor="middle"
+              fontSize={11}
+              style={{ fill: "var(--grafico-texto)" }}
+            >
               {numero.format(marca)}
             </text>
           </g>
@@ -149,7 +155,7 @@ function GraficoBarras({ dados }) {
                 y={yBarra(indice) + alturaBarra / 2 + 4}
                 textAnchor="end"
                 fontSize={12}
-                fill="#0f172a"
+                style={{ fill: "var(--grafico-titulo)" }}
                 aria-hidden="true"
               >
                 {d.titulo}
@@ -160,8 +166,10 @@ function GraficoBarras({ dados }) {
                 width={x(d.visualizacoes) - margem.esquerda}
                 height={alturaBarra}
                 rx={4}
-                fill={selecionada ? "#1e3a8a" : "#3b82f6"}
-                stroke={selecionada ? "#0f172a" : "none"}
+                style={{
+                  fill: selecionada ? "var(--serie-destaque)" : "var(--serie-barra)",
+                  stroke: selecionada ? "var(--grafico-titulo)" : "none",
+                }}
                 strokeWidth={2}
                 tabIndex={0}
                 role="img"
@@ -266,30 +274,48 @@ function GraficoLinha({ dados, serie }) {
         <g aria-hidden="true">
           {marcas.map((marca) => (
             <g key={marca}>
-              <line x1={margem.esquerda} x2={LARGURA - margem.direita} y1={y(marca)} y2={y(marca)} stroke="#e2e8f0" />
-              <text x={margem.esquerda - 8} y={y(marca) + 4} textAnchor="end" fontSize={11} fill="#475569">
+              <line x1={margem.esquerda} x2={LARGURA - margem.direita} y1={y(marca)} y2={y(marca)} style={{ stroke: "var(--grafico-grade)" }} />
+              <text
+                x={margem.esquerda - 8}
+                y={y(marca) + 4}
+                textAnchor="end"
+                fontSize={11}
+                style={{ fill: "var(--grafico-texto)" }}
+              >
                 {numero.format(marca)}
               </text>
             </g>
           ))}
           {dados.map((d, indice) =>
             indice % 5 === 0 || indice === dados.length - 1 ? (
-              <text key={indice} x={x(indice)} y={altura - margem.base + 20} textAnchor="middle" fontSize={11} fill="#475569">
+              <text
+                key={indice}
+                x={x(indice)}
+                y={altura - margem.base + 20}
+                textAnchor="middle"
+                fontSize={11}
+                style={{ fill: "var(--grafico-texto)" }}
+              >
                 {dataCurta.format(d.data)}
               </text>
             ) : null,
           )}
-          <path d={area} fill={serie.fundo} opacity={0.7} />
-          <polyline points={pontos} fill="none" stroke={serie.cor} strokeWidth={2.5} strokeLinejoin="round" />
-          <polyline points={pontosTendencia} fill="none" stroke="#0f172a" strokeWidth={1.5} strokeDasharray="5 4" />
+          <path d={area} style={{ fill: serie.fundo }} opacity={0.7} />
+          <polyline points={pontos} fill="none" style={{ stroke: serie.cor }} strokeWidth={2.5} strokeLinejoin="round" />
+          <polyline
+            points={pontosTendencia}
+            fill="none"
+            style={{ stroke: "var(--grafico-titulo)" }}
+            strokeWidth={1.5}
+            strokeDasharray="5 4"
+          />
           {valores.map((valor, indice) => (
             <circle
               key={indice}
               cx={x(indice)}
               cy={y(valor)}
               r={ativo === indice ? 6 : 3}
-              fill={ativo === indice ? serie.cor : "#fff"}
-              stroke={serie.cor}
+              style={{ fill: ativo === indice ? serie.cor : "var(--superficie)", stroke: serie.cor }}
               strokeWidth={2}
             />
           ))}
@@ -300,7 +326,7 @@ function GraficoLinha({ dados, serie }) {
                 x2={x(ativo)}
                 y1={margem.topo}
                 y2={altura - margem.base}
-                stroke="#64748b"
+                style={{ stroke: "var(--grafico-eixo)" }}
                 strokeDasharray="3 3"
               />
               <Dica

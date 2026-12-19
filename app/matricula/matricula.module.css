@@ -1,7 +1,7 @@
 .matricula :focus-visible {
   outline: 3px solid #1d4ed8;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px #fff;
+  box-shadow: 0 0 0 6px var(--superficie);
 }
 
 .matricula input[type="radio"]:focus-visible,

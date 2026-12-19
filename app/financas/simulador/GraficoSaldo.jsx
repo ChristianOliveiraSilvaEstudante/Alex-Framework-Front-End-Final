@@ -14,8 +14,8 @@ const formatadorEixo = new Intl.NumberFormat("pt-BR", {
 });
 
 const SERIES = [
-  { chave: "price", rotulo: "Price", cor: "#1d4ed8", traco: undefined },
-  { chave: "sac", rotulo: "SAC", cor: "#c2410c", traco: "8 5" },
+  { chave: "price", rotulo: "Price", cor: "var(--serie-1)", traco: undefined },
+  { chave: "sac", rotulo: "SAC", cor: "var(--serie-2)", traco: "8 5" },
 ];
 
 function criarEscala(dominioMin, dominioMax, faixaMin, faixaMax) {
@@ -91,8 +91,8 @@ export default function GraficoSaldo({ principal, tabelaPrice, tabelaSac }) {
         <g aria-hidden="true">
           {marcasY.map((valor) => (
             <g key={`y-${valor}`}>
-              <line x1={xInicio} x2={xFim} y1={escalaY(valor)} y2={escalaY(valor)} stroke="#e2e8f0" />
-              <text x={xInicio - 8} y={escalaY(valor)} textAnchor="end" dominantBaseline="middle" fontSize="12" fill="#334155">
+              <line x1={xInicio} x2={xFim} y1={escalaY(valor)} y2={escalaY(valor)} style={{ stroke: "var(--grafico-grade)" }} />
+              <text x={xInicio - 8} y={escalaY(valor)} textAnchor="end" dominantBaseline="middle" fontSize="12" style={{ fill: "var(--grafico-texto)" }}>
                 {formatadorEixo.format(valor)}
               </text>
             </g>
@@ -100,17 +100,17 @@ export default function GraficoSaldo({ principal, tabelaPrice, tabelaSac }) {
 
           {marcasX.map((mes) => (
             <g key={`x-${mes}`}>
-              <line x1={escalaX(mes)} x2={escalaX(mes)} y1={yBase} y2={yBase + 6} stroke="#334155" />
-              <text x={escalaX(mes)} y={yBase + 20} textAnchor="middle" fontSize="12" fill="#334155">
+              <line x1={escalaX(mes)} x2={escalaX(mes)} y1={yBase} y2={yBase + 6} style={{ stroke: "var(--grafico-eixo)" }} />
+              <text x={escalaX(mes)} y={yBase + 20} textAnchor="middle" fontSize="12" style={{ fill: "var(--grafico-texto)" }}>
                 {mes}
               </text>
             </g>
           ))}
 
-          <line x1={xInicio} x2={xInicio} y1={yTopo} y2={yBase} stroke="#334155" />
-          <line x1={xInicio} x2={xFim} y1={yBase} y2={yBase} stroke="#334155" />
+          <line x1={xInicio} x2={xInicio} y1={yTopo} y2={yBase} style={{ stroke: "var(--grafico-eixo)" }} />
+          <line x1={xInicio} x2={xFim} y1={yBase} y2={yBase} style={{ stroke: "var(--grafico-eixo)" }} />
 
-          <text x={(xInicio + xFim) / 2} y={ALTURA - 8} textAnchor="middle" fontSize="13" fill="#0f172a">
+          <text x={(xInicio + xFim) / 2} y={ALTURA - 8} textAnchor="middle" fontSize="13" style={{ fill: "var(--grafico-titulo)" }}>
             Mês
           </text>
           <text
@@ -118,7 +118,7 @@ export default function GraficoSaldo({ principal, tabelaPrice, tabelaSac }) {
             y={(yTopo + yBase) / 2}
             textAnchor="middle"
             fontSize="13"
-            fill="#0f172a"
+            style={{ fill: "var(--grafico-titulo)" }}
             transform={`rotate(-90 16 ${(yTopo + yBase) / 2})`}
           >
             Saldo devedor (R$)
@@ -129,7 +129,7 @@ export default function GraficoSaldo({ principal, tabelaPrice, tabelaSac }) {
               key={serie.chave}
               points={pontosDaSerie(saldos[serie.chave], escalaX, escalaY)}
               fill="none"
-              stroke={serie.cor}
+              style={{ stroke: serie.cor }}
               strokeWidth="2.5"
               strokeDasharray={serie.traco}
               strokeLinejoin="round"
@@ -138,11 +138,11 @@ export default function GraficoSaldo({ principal, tabelaPrice, tabelaSac }) {
           ))}
 
           <g transform={`translate(${xFim - 170} ${yTopo + 6})`}>
-            <rect width="170" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+            <rect width="170" height="52" rx="6" style={{ fill: "var(--superficie)", stroke: "var(--borda-forte)" }} />
             {SERIES.map((serie, indice) => (
               <g key={serie.chave} transform={`translate(12 ${18 + indice * 20})`}>
-                <line x1="0" x2="32" y1="0" y2="0" stroke={serie.cor} strokeWidth="2.5" strokeDasharray={serie.traco} />
-                <text x="42" y="0" dominantBaseline="middle" fontSize="13" fill="#0f172a">
+                <line x1="0" x2="32" y1="0" y2="0" style={{ stroke: serie.cor }} strokeWidth="2.5" strokeDasharray={serie.traco} />
+                <text x="42" y="0" dominantBaseline="middle" fontSize="13" style={{ fill: "var(--grafico-titulo)" }}>
                   {serie.rotulo}
                 </text>
               </g>

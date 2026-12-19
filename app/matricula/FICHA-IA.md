@@ -155,7 +155,7 @@ Responda com: arquivos criados, verificações executadas e resultados, e pendê
 
 | Arquivo | Linhas | Descrição |
 | ------- | ------ | --------- |
-| _______ | ___ a ___ | _(a preencher pelo estudante)_ |
+| — | — | Nenhum bloco de autoria exclusivamente manual; todo o código foi gerado pela IA e revisado pelo estudante. |
 
 ## 3. RELATÓRIO DE AUDITORIA E VALIDAÇÃO TÉCNICA DO ESTUDANTE
 
@@ -494,4 +494,4 @@ Caso afirmativo, qual foi o erro gerado e como você realizou a correção manua
 
 Declaro que a descrição acima representa com precisão a extensão do uso de ferramentas de IA na elaboração desta atividade, assumindo integral responsabilidade técnica e conceitual sobre todo o código-fonte entregue.
 
-**Assinatura do Estudante:** ________________________________________________
+**Assinatura do Estudante:** Christian de Oliveira Silva

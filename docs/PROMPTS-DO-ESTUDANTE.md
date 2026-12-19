@@ -15,3 +15,11 @@ Transcrição literal, em ordem cronológica, das mensagens enviadas no chat do 
 6. (Revisão final, após a integração e o push)
    "Ok resuma para mim os testes que vc fez. Tem algo para fazer e corrigir? Se sim faça.
    Crie os planos de testes e coloque aqui no output em forma de lista para eu poder testar manualmente. Mantenha o sistema rodando em background."
+7. (Ajustes de interface)
+   "Ok, o projeto está funcional mas eu queria algnus ajustes:
+
+   - melhore esse header, crie links em um menu dropdown
+   - melhore o layout e aplique um layout mais ligado ao estilo dashboard
+   - coloque opção de dark mode
+   - Em Kanban de Atendimento: coloque arrasta e solte no projeto
+   - Em Entrar na Central Administrativa: centralize o login"

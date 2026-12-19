@@ -112,6 +112,18 @@
      - Seção 2: se você alterou código, recalcule os intervalos de linhas afetados.
   ```
 
+- **Prompt 7 (Refinamento — ajustes de interface):** enviado pelo estudante ao agente coordenador (prompt 7 de `docs/PROMPTS-DO-ESTUDANTE.md`), transcrição literal:
+
+  > "Ok, o projeto está funcional mas eu queria algnus ajustes:
+  >
+  > - melhore esse header, crie links em um menu dropdown
+  > - melhore o layout e aplique um layout mais ligado ao estilo dashboard
+  > - coloque opção de dark mode
+  > - Em Kanban de Atendimento: coloque arrasta e solte no projeto
+  > - Em Entrar na Central Administrativa: centralize o login"
+
+  Para esta atividade, só o visual da tela de login mudou. O formulário foi centralizado (flex com `min-h-[calc(100vh-12rem)]`, cabeçalho com `text-center` e botão "Entrar" com largura total). A lógica do middleware, da Server Action e dos cookies continua a mesma. Depois da mudança: `npx eslint .` e `npm run build` sem erros, captura de tela com o formulário no centro da área de conteúdo, e Lighthouse Accessibility 100 em `/login` nos temas claro e escuro.
+
 ## 2. MAPEAMENTO DE AUTORIA NO CÓDIGO FONTE ENTREGUE
 
 **Blocos/Funções gerados predominantemente pela IA (com ou sem pequenos ajustes):**
@@ -129,8 +141,8 @@
 | `lib/auth.js` | 50 a 72 | `verificarToken(token)`: formato, assinatura via `crypto.subtle.verify`, estrutura do payload e expiração; retorna `null` em qualquer falha |
 | `lib/auth.js` | 74 a 85 | `destinoSeguro(destino)`: proteção contra open redirect |
 | `app/login/actions.js` | 1 a 31 | Server Action `entrar`: valida `coordenador`/`tads123`, grava o cookie `auth_token` (`httpOnly`, `sameSite: "lax"`, `secure` em produção, `path: "/"`, `maxAge: 3600`) e faz `redirect(destino)` |
-| `app/login/FormularioLogin.jsx` | 1 a 58 | Client Component com `useActionState`: `input hidden` `redirect`, campos com `<label>`, `autoComplete` e `aria-invalid`, mensagem de erro com `role="alert"` e botão desativado durante o envio |
-| `app/login/page.js` | 1 a 31 | Lê `await searchParams`, sanitiza o `redirect`, manda quem já está logado para o destino e renderiza o formulário |
+| `app/login/FormularioLogin.jsx` | 1 a 58 | Client Component com `useActionState`: `input hidden` `redirect`, campos com `<label>`, `autoComplete` e `aria-invalid`, mensagem de erro com `role="alert"` e botão desativado durante o envio (largura total, prompt 7) |
+| `app/login/page.js` | 1 a 39 | Lê `await searchParams`, sanitiza o `redirect`, manda quem já está logado para o destino e renderiza o formulário. Linhas 19 a 37: login centralizado na vertical e na horizontal (prompt 7) |
 | `app/admin/actions.js` | 1 a 10 | Server Action `sair`: `(await cookies()).delete("auth_token")` + `redirect("/login")` |
 | `app/admin/dashboard/page.js` | 1 a 84 | Lê a sessão com `await cookies()`, revalida o token (defesa em profundidade, sem depender só do middleware) e mostra usuário, início e expiração (`<time>`, fuso America/Campo_Grande), indicadores simulados e o botão de logout |
 
@@ -138,7 +150,7 @@
 
 | Arquivo | Linhas | Descrição |
 | ------- | ------ | --------- |
-| _______ | ___ a ___ | _(a preencher pelo estudante)_ |
+| — | — | Nenhum bloco de autoria exclusivamente manual; todo o código foi gerado pela IA e revisado pelo estudante. |
 
 ## 3. RELATÓRIO DE AUDITORIA E VALIDAÇÃO TÉCNICA DO ESTUDANTE
 
@@ -381,4 +393,4 @@ process.exit(falhas ? 1 : 0);
 
 Declaro que a descrição acima representa com precisão a extensão do uso de ferramentas de IA na elaboração desta atividade, assumindo integral responsabilidade técnica e conceitual sobre todo o código-fonte entregue.
 
-**Assinatura do Estudante:** ________________________________________________
+**Assinatura do Estudante:** Christian de Oliveira Silva

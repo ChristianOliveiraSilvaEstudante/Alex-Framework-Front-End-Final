@@ -112,6 +112,8 @@
      - Seção 2: se você alterou código, recalcule os intervalos de linhas afetados.
   ```
 
+- **Prompt 7 (Refinamento — ajustes de interface):** "Ok, o projeto está funcional mas eu queria algnus ajustes: [...] coloque opção de dark mode [...]" (transcrição completa no prompt 7 de `docs/PROMPTS-DO-ESTUDANTE.md`). Para o modo escuro, o agente coordenador trocou as cores fixas em hex dos gráficos de `components/VisualizadorAnalytics.jsx` por variáveis CSS (`var(--grafico-grade)`, `var(--serie-1)` etc.) aplicadas via `style`, porque `fill`/`stroke` como atributo de apresentação do SVG não garantem suporte a `var()` em todos os navegadores. A lógica dos gráficos, o `next/dynamic` com `ssr: false` e o `sizes` não mudaram. As faixas de linhas da seção 2 foram recalculadas. Depois da mudança, o Lighthouse Accessibility deu 100 em `/galeria` nos temas claro e escuro.
+
 ## 2. MAPEAMENTO DE AUTORIA NO CÓDIGO FONTE ENTREGUE
 
 **Blocos/Funções gerados predominantemente pela IA (com ou sem pequenos ajustes):**
@@ -133,10 +135,10 @@
 | `components/VisualizadorAnalytics.jsx` | 1 a 27 | Constantes, séries, formatadores `Intl` pt-BR e gerador pseudoaleatório determinístico (mulberry32). |
 | `components/VisualizadorAnalytics.jsx` | 29 a 72 | Geração dos dados simulados (visualizações por foto e acessos/únicos por dia em 30 dias), média móvel, escala linear e marcas "redondas" dos eixos. |
 | `components/VisualizadorAnalytics.jsx` | 74 a 97 | `Dica`: tooltip SVG reposicionado para não sair da área do gráfico. |
-| `components/VisualizadorAnalytics.jsx` | 99 a 193 | `GraficoBarras`: barras horizontais em SVG. Cada barra é focável por Tab, tem `aria-label` com o valor e mostra o tooltip no foco ou na passagem do mouse. |
-| `components/VisualizadorAnalytics.jsx` | 195 a 333 | `GraficoLinha`: linha, área e média móvel de 7 dias. É focável, navega pelos dias com as setas, Home e End, segue o ponteiro do mouse e anuncia o dia ativo numa região `aria-live="polite"`. |
-| `components/VisualizadorAnalytics.jsx` | 335 a 379 | `TabelaDados`: alternativa textual em `<details>`, com tabelas acessíveis (`caption`, `th scope`). |
-| `components/VisualizadorAnalytics.jsx` | 381 a 432 | Componente principal: indicadores (`<dl>`), alternância de série por `fieldset` com rádios nativos (operáveis por teclado) e composição dos gráficos. |
+| `components/VisualizadorAnalytics.jsx` | 99 a 201 | `GraficoBarras`: barras horizontais em SVG. Cada barra é focável por Tab, tem `aria-label` com o valor e mostra o tooltip no foco ou na passagem do mouse. |
+| `components/VisualizadorAnalytics.jsx` | 203 a 359 | `GraficoLinha`: linha, área e média móvel de 7 dias. É focável, navega pelos dias com as setas, Home e End, segue o ponteiro do mouse e anuncia o dia ativo numa região `aria-live="polite"`. |
+| `components/VisualizadorAnalytics.jsx` | 361 a 405 | `TabelaDados`: alternativa textual em `<details>`, com tabelas acessíveis (`caption`, `th scope`). |
+| `components/VisualizadorAnalytics.jsx` | 407 a 458 | Componente principal: indicadores (`<dl>`), alternância de série por `fieldset` com rádios nativos (operáveis por teclado) e composição dos gráficos. |
 | `public/galeria/foto-1.jpg` a `foto-8.jpg` | — | Fotos baixadas com `curl` do Picsum (detalhes abaixo). |
 
 Origem das fotografias, obtida em `https://picsum.photos/id/{id}/info` (todas são do Unsplash e foram redistribuídas pelo Picsum):
@@ -156,7 +158,7 @@ Origem das fotografias, obtida em `https://picsum.photos/id/{id}/info` (todas s�
 
 | Arquivo | Linhas | Descrição |
 | ------- | ------ | --------- |
-| _______ | ___ a ___ | _(a preencher pelo estudante)_ |
+| — | — | Nenhum bloco de autoria exclusivamente manual; todo o código foi gerado pela IA e revisado pelo estudante. |
 
 ## 3. RELATÓRIO DE AUDITORIA E VALIDAÇÃO TÉCNICA DO ESTUDANTE
 
@@ -230,4 +232,4 @@ Caso afirmativo, qual foi o erro gerado e como você realizou a correção manua
 
 Declaro que a descrição acima representa com precisão a extensão do uso de ferramentas de IA na elaboração desta atividade, assumindo integral responsabilidade técnica e conceitual sobre todo o código-fonte entregue.
 
-**Assinatura do Estudante:** ________________________________________________
+**Assinatura do Estudante:** Christian de Oliveira Silva

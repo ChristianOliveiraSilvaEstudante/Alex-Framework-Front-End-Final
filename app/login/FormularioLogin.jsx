@@ -10,7 +10,7 @@ export default function FormularioLogin({ destino }) {
   const temErro = Boolean(estado.erro);
 
   return (
-    <form action={acao} className="cartao max-w-sm space-y-4" aria-describedby={temErro ? "erro-login" : undefined}>
+    <form action={acao} className="cartao w-full space-y-4 p-6" aria-describedby={temErro ? "erro-login" : undefined}>
       <input type="hidden" name="redirect" value={destino} />
 
       <div className="space-y-1">
@@ -50,7 +50,7 @@ export default function FormularioLogin({ destino }) {
         </p>
       )}
 
-      <button type="submit" className="btn btn-primario" disabled={pendente}>
+      <button type="submit" className="btn btn-primario w-full justify-center py-2" disabled={pendente}>
         {pendente ? "Entrando…" : "Entrar"}
       </button>
     </form>

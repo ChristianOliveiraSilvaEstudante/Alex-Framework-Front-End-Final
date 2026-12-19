@@ -20,7 +20,12 @@ Dez atividades práticas feitas com Next.js 15 (App Router), React 19, JavaScrip
 | 9 | Galeria Multimídia com `next/image`, `next/font` e `next/dynamic` | `/galeria` | `app/galeria/` (`page.js`, `BotaoAnalytics.jsx`, `fotos.js`), `components/VisualizadorAnalytics.jsx`, `public/galeria/` | [FICHA-IA.md](app/galeria/FICHA-IA.md) |
 | 10 | Formulário de Matrícula acessível (ARIA e foco programático) | `/matricula` | `app/matricula/FormularioMatricula.jsx`, `validacao.js` | [FICHA-IA.md](app/matricula/FICHA-IA.md) |
 
-A página inicial (`/`) lista todas as atividades, e o menu do topo leva a cada uma delas.
+## Layout e tema
+
+- **Painel (`/`):** indicadores e cartões das atividades, agrupados por tema.
+- **Barra lateral** (telas a partir de 1024 px): navegação agrupada, com a atividade atual destacada (`components/layout/BarraLateral.jsx`).
+- **Cabeçalho:** trilha da página, menu dropdown "Atividades" e botão de modo escuro (`components/layout/Cabecalho.jsx`, `MenuAtividades.jsx`, `BotaoTema.jsx`). O dropdown abre com clique ou seta para baixo, navega pelas setas, Home e End, e fecha com Esc (o foco volta ao botão), com clique fora ou ao trocar de página.
+- **Modo escuro:** classe `dark` no `<html>`, guardada em `localStorage` (ou o tema do sistema, se ainda não houver escolha). Um script no `<head>` aplica o tema antes da primeira pintura, para a página não piscar no claro. Como o Tailwind v4 resolve as cores por variáveis CSS, `app/globals.css` redefine a paleta (slate, red, green, amber, blue) dentro de `.dark`, e as páginas de todas as atividades escurecem sem precisar de classes `dark:` uma a uma.
 
 ## Como rodar
 

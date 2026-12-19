@@ -100,6 +100,18 @@
      - Seção 2: se você alterou código, recalcule os intervalos de linhas afetados.
   ```
 
+- **Prompt 7 (Refinamento — ajustes de interface):** enviado pelo estudante ao agente coordenador (prompt 7 de `docs/PROMPTS-DO-ESTUDANTE.md`), transcrição literal:
+
+  > "Ok, o projeto está funcional mas eu queria algnus ajustes:
+  >
+  > - melhore esse header, crie links em um menu dropdown
+  > - melhore o layout e aplique um layout mais ligado ao estilo dashboard
+  > - coloque opção de dark mode
+  > - Em Kanban de Atendimento: coloque arrasta e solte no projeto
+  > - Em Entrar na Central Administrativa: centralize o login"
+
+  Para esta atividade, o agente coordenador implementou o arrastar e soltar com a API nativa de Drag and Drop do HTML5, sem biblioteca. A alça `⠿` fica no cabeçalho do cartão, e as colunas recebem `onDragOver`/`onDrop`. **Soltar não altera o estado diretamente:** só despacha `moverChamado`, e quem decide é o mesmo reducer da máquina de estados. Por isso soltar numa coluna proibida é rejeitado e registrado no log, e soltar em Concluído sem solução também é rejeitado: o cartão mostra o erro e o foco vai para o campo "Solução aplicada". Os botões continuam disponíveis como alternativa por teclado, já que o Drag and Drop do HTML5 não funciona com teclado nem com toque.
+
 ## 2. MAPEAMENTO DE AUTORIA NO CÓDIGO FONTE ENTREGUE
 
 **Blocos/Funções gerados predominantemente pela IA (com ou sem pequenos ajustes):**
@@ -116,8 +128,8 @@
 | `app/suporte/context/chamadosReducer.js` | 184 a 193 | `chamadosReducer` (exportado): `switch` por tipo e erro explícito para ação desconhecida |
 | `app/suporte/context/ChamadosContext.js` | 1 a 21 | `"use client"`, `createContext(null)`, `ChamadosProvider` com `useReducer` + `useMemo` (8 a 13) e hook `useChamados()` com erro explícito fora do Provider (15 a 21) |
 | `app/suporte/kanban/page.js` | 1 a 37 | Server Component: `metadata`, título, tabela de transições gerada a partir de `TRANSICOES` (18 a 29) e `<ChamadosProvider>` envolvendo o quadro (32 a 34) |
-| `app/suporte/kanban/QuadroKanban.js` | 1 a 78 | Quadro client: mensagem da última transição em `role="status"` (17 a 23 e 33 a 39), 4 colunas `<section>` (41 a 72) e painéis inferiores (74 a 75) |
-| `app/suporte/kanban/CartaoChamado.js` | 1 a 105 | Cartão: rótulos dos botões (14 a 18), `mover()` que despacha `moverChamado` (32 a 36), campo de solução com `aria-invalid` (62 a 85), botões só para destinos válidos (87 a 102) |
+| `app/suporte/kanban/QuadroKanban.js` | 1 a 128 | Quadro client: mensagem da última transição em `role="status"` (18 a 24 e 58 a 64). Arrastar e soltar (prompt 7): `estiloAlvo` marca colunas permitidas/proibidas (26 a 32), `soltar()` despacha `moverChamado` pelo reducer e pede a solução ao soltar em Concluído sem texto (41 a 53), instrução (66 a 70), colunas `<section>` com `onDragOver`/`onDragLeave`/`onDrop` (77 a 120) e painéis inferiores (124 a 125) |
+| `app/suporte/kanban/CartaoChamado.js` | 1 a 150 | Cartão: rótulos dos botões (16 a 20). Arrastar e soltar (prompt 7): props de arraste (22 a 28), efeito que mostra o erro e foca o campo de solução após soltar em Concluído sem solução (43 a 47), `iniciarArraste()` com `dataTransfer` e `setDragImage` (55 a 60), alça arrastável no `<header draggable>` (68 a 96). `mover()` pelos botões (49 a 53), campo de solução com `aria-invalid` (106 a 130), botões só para destinos válidos (132 a 147) |
 | `app/suporte/kanban/FormNovoChamado.js` | 1 a 94 | Formulário de novo chamado; `enviar()` despacha `criarChamado` e foca o título quando ele está vazio (16 a 28) |
 | `app/suporte/kanban/LogTransicoes.js` | 1 a 75 | Painel `<details>` (19) com tabela cronológica (29 a 70): data/hora, ação, chamado, origem → destino, resultado e motivo |
 | `app/suporte/kanban/TesteTransicao.js` | 1 a 69 | Painel `<details>` para disparar qualquer transição, inclusive inválidas, e ver a rejeição no log |
@@ -127,7 +139,7 @@
 
 | Arquivo | Linhas | Descrição |
 | ------- | ------ | --------- |
-| _______ | ___ a ___ | _(a preencher pelo estudante)_ |
+| — | — | Nenhum bloco de autoria exclusivamente manual; todo o código foi gerado pela IA e revisado pelo estudante. |
 
 ## 3. RELATÓRIO DE AUDITORIA E VALIDAÇÃO TÉCNICA DO ESTUDANTE
 
@@ -253,8 +265,20 @@ Caso afirmativo, qual foi o erro gerado e como você realizou a correção manua
 > assert.equal(depois.proximoId, antes.proximoId, "demais campos propagados via spread");
 > ```
 
+### Verificação do arrastar e soltar (prompt 7)
+
+> Foi testado com `next start`, no Chromium headless do Playwright (`playwright_drag`, que usa o Drag and Drop nativo), a partir do estado inicial:
+>
+> 1. **Transição permitida:** ao arrastar #1 (Aberto) para Triagem, a coluna Triagem passou a ter `#1` e `#3`. O status mostrou "Chamado #1 movido de Aberto para Triagem.".
+> 2. **Transição proibida:** ao arrastar #2 (Aberto) para Em atendimento, o cartão continuou em Aberto. O status mostrou "Transição rejeitada — Chamado #2: Transição ABERTO → EM_ATENDIMENTO não permitida. Destinos válidos a partir de ABERTO: TRIAGEM.".
+> 3. **Concluir sem solução:** ao arrastar #4 (Em atendimento) para Concluído sem preencher a solução, o cartão continuou em Em atendimento. O status mostrou "Transição rejeitada — Chamado #4: Para concluir, o campo 'solucao' deve estar preenchido.". O foco foi para o `TEXTAREA` da solução, com `aria-invalid="true"` e a mensagem "Descreva a solução antes de concluir.".
+> 4. **Concluir com solução:** com "Access point do bloco B substituído." preenchido, arrastar #4 para Concluído funcionou. A coluna passou a ter `#4` e `#5`, e o status mostrou "Chamado #4 movido de Em atendimento para Concluído.".
+> 5. O histórico terminou como "4 registradas, 2 rejeitadas". As tentativas rejeitadas pelo arraste entram no log como as dos botões.
+>
+> Também foram verificados: `npx eslint .` sem erros, `npm run build` sem erros e Lighthouse Accessibility 100 em `/suporte/kanban` nos temas claro e escuro (`--force-dark-mode`). Fica para o estudante arrastar com o mouse num navegador real e conferir os contornos verde/vermelho durante o arraste, que o teste automatizado não captura.
+
 ## 4. DECLARAÇÃO DE INTEGRIDADE ACADÊMICA
 
 Declaro que a descrição acima representa com precisão a extensão do uso de ferramentas de IA na elaboração desta atividade, assumindo integral responsabilidade técnica e conceitual sobre todo o código-fonte entregue.
 
-**Assinatura do Estudante:** ________________________________________________
+**Assinatura do Estudante:** Christian de Oliveira Silva

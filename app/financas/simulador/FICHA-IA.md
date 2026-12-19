@@ -130,6 +130,8 @@
      - Seção 2: se você alterou código, recalcule os intervalos de linhas afetados.
   ```
 
+- **Prompt 7 (Refinamento — ajustes de interface):** "Ok, o projeto está funcional mas eu queria algnus ajustes: [...] coloque opção de dark mode [...]" (transcrição completa no prompt 7 de `docs/PROMPTS-DO-ESTUDANTE.md`). Para o modo escuro, o agente coordenador trocou as cores fixas em hex de `GraficoSaldo.jsx` (grade, eixos, textos, legenda e as duas séries) por variáveis CSS aplicadas via `style` (`var(--grafico-eixo)`, `var(--serie-1)`, `var(--serie-2)` etc.), definidas em `app/globals.css` para cada tema. As substituições foram de uma linha por uma linha, então as faixas da seção 2 continuam válidas. As fórmulas e o cálculo das coordenadas não mudaram. Depois da mudança, uma captura no tema escuro mostrou as duas linhas, a grade e a legenda legíveis, e o Lighthouse Accessibility deu 100 em `/financas/simulador` nos temas claro e escuro.
+
 ## 2. MAPEAMENTO DE AUTORIA NO CÓDIGO FONTE ENTREGUE
 
 **Blocos/Funções gerados predominantemente pela IA (com ou sem pequenos ajustes):**
@@ -169,7 +171,7 @@
 
 | Arquivo | Linhas | Descrição |
 | ------- | ------ | --------- |
-| _______ | ___ a ___ | _(a preencher pelo estudante)_ |
+| — | — | Nenhum bloco de autoria exclusivamente manual; todo o código foi gerado pela IA e revisado pelo estudante. |
 
 ## 3. RELATÓRIO DE AUDITORIA E VALIDAÇÃO TÉCNICA DO ESTUDANTE
 
@@ -412,4 +414,4 @@ Caso afirmativo, qual foi o erro gerado e como você realizou a correção manua
 
 Declaro que a descrição acima representa com precisão a extensão do uso de ferramentas de IA na elaboração desta atividade, assumindo integral responsabilidade técnica e conceitual sobre todo o código-fonte entregue.
 
-**Assinatura do Estudante:** ________________________________________________
+**Assinatura do Estudante:** Christian de Oliveira Silva
