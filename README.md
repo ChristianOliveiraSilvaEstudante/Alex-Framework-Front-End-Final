@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Caderno de Atividades Práticas — Next.js
 
-## Getting Started
+Unidade Curricular **Frameworks Front-End** — IFMS Campus Três Lagoas (TADS).
+Estudante: **Christian de Oliveira Silva** — R.A. **13676**.
 
-First, run the development server:
+Dez atividades práticas feitas com Next.js 15 (App Router), React 19, JavaScript, Tailwind CSS v4 e Jest + Testing Library. Cada atividade tem a sua **Ficha de Auditoria e Declaração de Uso de IA Generativa** (`FICHA-IA.md`) na própria pasta.
+
+## Atividades
+
+| Nº | Atividade | Rota | Arquivos principais | Ficha de IA |
+| -- | --------- | ---- | ------------------- | ----------- |
+| 1 | Editor de Questionários com renderização condicional declarativa | `/questionarios/editor` | `app/questionarios/editor/page.js`, `lib/perguntas.js` | [FICHA-IA.md](app/questionarios/editor/FICHA-IA.md) |
+| 2 | Simulador de Empréstimos Price x SAC | `/financas/simulador` | `app/financas/simulador/` (`Simulador.js`, `GraficoSaldo.jsx`, `TabelaDetalhada.js`), `lib/amortizacao.js` | [FICHA-IA.md](app/financas/simulador/FICHA-IA.md) |
+| 3 | Kanban de Atendimento com máquina de estados | `/suporte/kanban` | `app/suporte/kanban/` (`QuadroKanban.js`, `CartaoChamado.js`, `LogTransicoes.js`, `TesteTransicao.js`) | [FICHA-IA.md](app/suporte/kanban/FICHA-IA.md) |
+| 4 | Catálogo Hierárquico com catch-all opcional e filtros na URL | `/biblioteca/[[...slug]]` | `app/biblioteca/[[...slug]]/page.js`, `FiltrosAcervo.js`, `TrilhaNavegacao.js`, `lib/acervo.js` | [FICHA-IA.md](app/biblioteca/%5B%5B...slug%5D%5D/FICHA-IA.md) |
+| 5 | Reserva de Salas com Server Actions, `useOptimistic` e `revalidateTag` | `/reservas` | `app/reservas/` (`actions.js`, `FormularioReserva.js`), `lib/reservas-db.js` | [FICHA-IA.md](app/reservas/FICHA-IA.md) |
+| 6 | Feed de Notícias com rolagem infinita | `/noticias` e `/api/noticias` | `app/noticias/useInfiniteScroll.js`, `FeedInfinito.jsx`, `app/api/noticias/route.js`, `lib/noticias.js` | [FICHA-IA.md](app/noticias/FICHA-IA.md) |
+| 7 | Central Administrativa com middleware e cookie HttpOnly | `/login` e `/admin/dashboard` | `middleware.js`, `lib/auth.js`, `app/login/`, `app/admin/` | [FICHA-IA.md](app/admin/FICHA-IA.md) |
+| 8 | Avaliação por Rubricas com testes automatizados | `/rubrica` | `components/AvaliacaoRubrica.jsx`, `__tests__/AvaliacaoRubrica.test.jsx`, `app/rubrica/page.js` | [FICHA-IA.md](__tests__/FICHA-IA.md) |
+| 9 | Galeria Multimídia com `next/image`, `next/font` e `next/dynamic` | `/galeria` | `app/galeria/` (`page.js`, `BotaoAnalytics.jsx`, `fotos.js`), `components/VisualizadorAnalytics.jsx`, `public/galeria/` | [FICHA-IA.md](app/galeria/FICHA-IA.md) |
+| 10 | Formulário de Matrícula acessível (ARIA e foco programático) | `/matricula` | `app/matricula/FormularioMatricula.jsx`, `validacao.js` | [FICHA-IA.md](app/matricula/FICHA-IA.md) |
+
+A página inicial (`/`) lista todas as atividades, e o menu do topo leva a cada uma delas.
+
+## Como rodar
+
+Requer Node.js 18.18 ou superior (desenvolvido com Node 22.12).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # instala as dependências
+npm run dev      # servidor de desenvolvimento em http://localhost:3000
+npm test         # testes da Atividade 8 (Jest + Testing Library)
+npm run build    # build de produção
+npm run start    # serve o build de produção
+npm run lint     # ESLint (next/core-web-vitals, incluindo .jsx)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Credenciais da Atividade 7
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+A Central Administrativa (`/admin/dashboard`) é protegida pelo `middleware.js`. Sem sessão, ele redireciona para `/login?redirect=/admin/dashboard`. As credenciais simuladas são:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Usuário: `coordenador`
+- Senha: `tads123`
 
-## Learn More
+O token de sessão fica no cookie `auth_token` (HttpOnly, SameSite=Lax, 1 h), assinado com HMAC-SHA256. Em produção, defina a variável `AUTH_SECRET` (por exemplo em `.env.local`). Sem ela, é usado um segredo de desenvolvimento.
 
-To learn more about Next.js, take a look at the following resources:
+## Observação sobre Next 15 e `middleware.js`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+O projeto usa **Next.js 15.5**, em que a interceptação de rotas é feita pelo arquivo `middleware.js` na raiz, executado no Edge Runtime. No Next 16, esse arquivo foi renomeado para `proxy.js`. Por isso o enunciado pode citar um nome ou outro, e aqui foi mantido o `middleware.js`, que é o nome correto para a versão instalada. `lib/auth.js` usa apenas APIs Web (`crypto.subtle`, `TextEncoder`, `btoa`/`atob`), e o `next build` não emite avisos de API do Node no Edge.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Prompts e documentação de IA
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `docs/enunciado.pdf`: enunciado da lista de atividades.
+- `docs/FICHA-IA-MODELO.md`: modelo da ficha de IA usado em todas as atividades.
+- `docs/PROMPTS-DO-ESTUDANTE.md`: transcrição literal dos prompts enviados pelo estudante.
+- `docs/PROMPTS-INTEGRACAO.md`: instrução literal do agente coordenador ao agente de integração (lint, testes, build, verificação no navegador, fichas e commits).
+- As instruções delegadas a cada subagente estão transcritas na seção 1 da `FICHA-IA.md` de cada atividade.
