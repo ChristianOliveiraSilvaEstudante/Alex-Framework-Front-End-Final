@@ -2,8 +2,8 @@
 
 **Unidade Curricular:** Frameworks Front-End — IFMS Campus Três Lagoas
 **Atividade Prática Correspondente:** Atividade nº [ N ] — <título>
-**Estudante:** ____________________________________________
-**R.A.:** ____________________ **Data de Conclusão:** ____/____/2026
+**Estudante:** Christian de Oliveira Silva
+**R.A.:** 13676 **Data de Conclusão:** 18/12/2026
 
 **Ferramenta(s) de IA Utilizada(s):**
 
