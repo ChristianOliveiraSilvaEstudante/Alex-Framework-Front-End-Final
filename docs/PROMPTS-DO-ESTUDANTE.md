@@ -12,3 +12,6 @@ Transcrição literal, em ordem cronológica, das mensagens enviadas no chat do 
 
    Nome, R.A., data
    Christian de Oliveira Silva, 13676, 18/12/2026"
+6. (Revisão final, após a integração e o push)
+   "Ok resuma para mim os testes que vc fez. Tem algo para fazer e corrigir? Se sim faça.
+   Crie os planos de testes e coloque aqui no output em forma de lista para eu poder testar manualmente. Mantenha o sistema rodando em background."

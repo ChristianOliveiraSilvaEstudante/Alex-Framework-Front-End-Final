@@ -4,6 +4,7 @@ import { startTransition, useOptimistic, useState, useTransition } from "react";
 import { reservarSala } from "./actions";
 
 const ROTULO_OTIMISTA = "Agendada (Processando...)";
+const ORDEM_CAMPOS = ["salaId", "dataHora", "responsavel"];
 
 function formatarDataHora(dataHora) {
   if (!dataHora) return "Data não informada";
@@ -50,6 +51,11 @@ export default function FormularioReserva({ salas, reservas }) {
         setErros(resposta.erros ?? {});
         if (resposta.success) formulario.reset();
       });
+
+      // O botão fica desabilitado durante o envio e o navegador joga o foco para o <body>.
+      const primeiroComErro = ORDEM_CAMPOS.find((nome) => resposta.erros?.[nome]);
+      const campoFoco = resposta.success ? "salaId" : (primeiroComErro ?? "dataHora");
+      formulario.elements.namedItem(campoFoco)?.focus();
     });
   }
 

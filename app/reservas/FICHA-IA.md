@@ -117,6 +117,13 @@
      - Seção 2: se você alterou código, recalcule os intervalos de linhas afetados.
   ```
 
+- **Prompt 6 (Depuração / Refinamento — revisão final):** enviado pelo estudante ao agente coordenador depois do push (prompt 6 de `docs/PROMPTS-DO-ESTUDANTE.md`), transcrição literal:
+
+  > "Ok resuma para mim os testes que vc fez. Tem algo para fazer e corrigir? Se sim faça.
+  > Crie os planos de testes e coloque aqui no output em forma de lista para eu poder testar manualmente. Mantenha o sistema rodando em background."
+
+  Em resposta, o agente coordenador testou o envio vazio, que estava pendente, e viu o foco cair no `<body>` depois da resposta do servidor. Ele corrigiu isso em `FormularioReserva.js` (linhas 55 a 58) e verificou de novo (ver 3b).
+
 ## 2. MAPEAMENTO DE AUTORIA NO CÓDIGO FONTE ENTREGUE
 
 **Blocos/Funções gerados predominantemente pela IA (com ou sem pequenos ajustes):**
@@ -135,12 +142,13 @@
 | `app/reservas/actions.js` | 27 a 39 | Verificação de conflito (`{ success: false, message: 'Conflito de horário' }`), gravação, `revalidateTag('lista-reservas')` e retorno `{ success: true, message, reserva }` |
 | `app/reservas/page.js` | 1 a 18 | Server Component: `metadata`, `dynamic = 'force-dynamic'` e `unstable_cache(fn, ['reservas'], { tags: ['lista-reservas'] })` |
 | `app/reservas/page.js` | 20 a 37 | `PaginaReservas`: lê salas e reservas no servidor e repassa como props ao componente cliente |
-| `app/reservas/FormularioReserva.js` | 1 a 17 | `'use client'`, rótulo exato `'Agendada (Processando...)'`, formatação de data e reducer otimista |
-| `app/reservas/FormularioReserva.js` | 19 a 54 | `useOptimistic(reservas, ...)`, `useTransition` e `enviar()`: `adicionarOtimista` dentro de `startTransition(async ...)`, `await reservarSala(formData)` e atualizações pós-`await` em `startTransition` |
-| `app/reservas/FormularioReserva.js` | 56 a 61 | Agrupamento das reservas (base + otimistas) por sala, ordenadas por data/hora |
-| `app/reservas/FormularioReserva.js` | 63 a 140 | Formulário acessível: `label`/`htmlFor`, `aria-required`, `aria-invalid` e `aria-describedby` ligados aos erros do servidor |
-| `app/reservas/FormularioReserva.js` | 141 a 164 | Botão desabilitado durante o envio, região `role="status"`, erro em destaque com `role="alert"`, sucesso com `role="status"` e dica para provocar o conflito |
-| `app/reservas/FormularioReserva.js` | 166 a 205 | Lista agrupada por sala: item otimista em âmbar com `aria-busy` e selo "Agendada (Processando...)"; itens confirmados com selo "Confirmada" |
+| `app/reservas/FormularioReserva.js` | 1 a 18 | `'use client'`, rótulo exato `'Agendada (Processando...)'`, `ORDEM_CAMPOS`, formatação de data e reducer otimista |
+| `app/reservas/FormularioReserva.js` | 20 a 53 | `useOptimistic(reservas, ...)`, `useTransition` e `enviar()`: `adicionarOtimista` dentro de `startTransition(async ...)`, `await reservarSala(formData)` e atualizações pós-`await` em `startTransition` |
+| `app/reservas/FormularioReserva.js` | 55 a 58 | (correção posterior do agente coordenador) foco no primeiro campo com erro, em "Data e horário" no conflito ou em "Sala" após o sucesso |
+| `app/reservas/FormularioReserva.js` | 62 a 67 | Agrupamento das reservas (base + otimistas) por sala, ordenadas por data/hora |
+| `app/reservas/FormularioReserva.js` | 69 a 146 | Formulário acessível: `label`/`htmlFor`, `aria-required`, `aria-invalid` e `aria-describedby` ligados aos erros do servidor |
+| `app/reservas/FormularioReserva.js` | 147 a 170 | Botão desabilitado durante o envio, região `role="status"`, erro em destaque com `role="alert"`, sucesso com `role="status"` e dica para provocar o conflito |
+| `app/reservas/FormularioReserva.js` | 172 a 211 | Lista agrupada por sala: item otimista em âmbar com `aria-busy` e selo "Agendada (Processando...)"; itens confirmados com selo "Confirmada" |
 
 **Blocos/Funções de autoria EXCLUSIVA e MANUAL do estudante:**
 
@@ -157,7 +165,7 @@
 
 Caso afirmativo, qual foi o erro gerado e como você realizou a correção manual?
 
-> Nesta atividade não foi gerado código do Pages Router (`getServerSideProps`, `pages/api`, etc.) nem erro de sintaxe: o ESLint passou sem erros. Todo o código usa APIs do App Router e do React 19 (`'use server'`, `unstable_cache`, `revalidateTag`, `useOptimistic`, `useTransition`). O único problema real foi de ferramenta, não de código: o nome `FormularioReserva.jsx` fazia o ESLint ignorar o arquivo ("File ignored because no matching configuration was supplied"). Ele foi renomeado para `.js` (ver Prompt 3, item 1). Observação: o código **não** foi executado em `next dev`/`next build` nesta etapa (proibido pela instrução por causa dos agentes em paralelo); ver pendências abaixo.
+> Nesta atividade não foi gerado código do Pages Router (`getServerSideProps`, `pages/api`, etc.) nem erro de sintaxe: o ESLint passou sem erros. Todo o código usa APIs do App Router e do React 19 (`'use server'`, `unstable_cache`, `revalidateTag`, `useOptimistic`, `useTransition`). O único problema real foi de ferramenta, não de código: o nome `FormularioReserva.jsx` fazia o ESLint ignorar o arquivo ("File ignored because no matching configuration was supplied"). Ele foi renomeado para `.js` (ver Prompt 3, item 1). Observação: o código **não** foi executado em `next dev`/`next build` nesta etapa (proibido pela instrução por causa dos agentes em paralelo); ver pendências abaixo. Na revisão final (prompt 6), achou-se um problema de acessibilidade, não de API defasada: o foco caía no `<body>` depois do envio, porque o botão fica `disabled` enquanto a requisição está pendente. A correção, gerada pela IA (agente coordenador), move o foco para o primeiro campo com erro (`formulario.elements.namedItem(campo).focus()`).
 
 **b) Como você verificou empiricamente que o código gerado atende a todos os requisitos técnicos e de acessibilidade solicitados na atividade?**
 
@@ -222,7 +230,12 @@ Caso afirmativo, qual foi o erro gerado e como você realizou a correção manua
 >
 >   A lista passou a mostrar "Laboratório de Informática 2 — 1 reserva(s) — 02/02/2027 às 10:00 — Christian de Oliveira Silva — Confirmada", e o formulário foi limpo (`["", "", ""]`). Um novo GET do HTML no servidor (`curl -s http://localhost:3000/reservas | grep -o "Christian de Oliveira Silva"`) já trouxe a reserva, o que comprova a revalidação por `revalidateTag`.
 > - **Lighthouse 12.8.2 Accessibility** (`npx --yes lighthouse http://localhost:3000/reservas --only-categories=accessibility --chrome-flags="--headless=new"`): nota **100**, nenhuma auditoria reprovada.
-> - Pendentes para o estudante, porque não foram executados nesta verificação: o envio do formulário vazio (alerta "Não foi possível reservar: verifique os campos destacados." e `aria-invalid`) e a navegação só por teclado nesta página. Observação: a "base" fica em memória no processo do servidor, então a reserva de teste some ao reiniciar o `next start`.
+> - ~~Pendentes para o estudante: o envio do formulário vazio e a navegação só por teclado.~~ Observação: a "base" fica em memória no processo do servidor, então a reserva de teste some ao reiniciar o `next start`.
+> - **Reverificação posterior (agente coordenador, `next start` + Playwright headless, 18/12/2026):**
+>   - Envio vazio: os três campos receberam `aria-invalid="true"` com `aria-describedby` apontando para `erro-salaId`, `erro-dataHora` e `erro-responsavel`, e apareceu o alerta "Não foi possível reservar: verifique os campos destacados.". Mas o foco ficou no `<body>` (`document.activeElement.id === ""`), porque o botão "Reservar sala" é desabilitado durante o envio e o navegador tira o foco dele. Quem usa só o teclado teria que recomeçar do topo da página.
+>   - **Correção:** em `FormularioReserva.js`, depois da resposta do servidor, o foco vai para o primeiro campo com erro, na ordem de `ORDEM_CAMPOS`. No conflito de horário vai para "Data e horário" e no sucesso volta para "Sala". Ver o Prompt 3 / item 3a.
+>   - Depois do rebuild: com só a sala preenchida, o foco foi para `dataHora`. No conflito (Laboratório de Informática 1, 01/02/2027 08:00), o alerta foi "Conflito de horário" e o foco foi para `dataHora`. Numa reserva livre (10/03/2027 14:00), apareceu "Reserva confirmada: Laboratório de Informática 1 para Teste Conflito." e o foco voltou para `salaId`.
+>   - Continua pendente para o estudante: percorrer a página inteira só com Tab/Shift+Tab e usar o leitor de tela.
 
 ### Exigência específica de documentação desta atividade
 
