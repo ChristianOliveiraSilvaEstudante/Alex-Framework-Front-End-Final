@@ -1,0 +1,10 @@
+# Prompts literais enviados pelo estudante ao Cursor AI (chat coordenador)
+
+Transcrição literal, em ordem cronológica, das mensagens enviadas no chat do Cursor. Elas valem para todas as atividades; cada `FICHA-IA.md` também transcreve o prompt delegado ao subagente daquela atividade.
+
+1. (Contextualização inicial, com o PDF `lista-atividades-praticas-frameworks-frontend.pdf` anexado)
+   "@lista-atividades-praticas-frameworks-frontend.pdf  leia a atividade, entenda o que é pra ser feita e faça um planejamento pensando no modelo de respostas de IA q o professor pediu, enquanto isso eu vou criando o repo e passar para vc inserir no rmeote do git local"
+2. "git remote add origin https://github.com/ChristianOliveiraSilvaEstudante/Alex-Framework-Front-End-Final.git
+   add isso no plano"
+3. "perfeito, faça"
+4. "eu fiz melhor, coloquei em modo multitask, pense em o que vc pode executar em paralelo, cada atividade poderia ser um agente? se sim, faça."
